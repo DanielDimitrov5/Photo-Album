@@ -8,10 +8,12 @@ configDotenv();
 const dbName = process.env.DB_NAME || '';
 const dbUser = process.env.DB_USER || '';
 const dbPassword = process.env.DB_PASSWORD || '';
+const dbHost = process.env.DB_HOST || 'localhost';
+const dbPort = parseInt(process.env.DB_PORT || '3306', 10);
 
-// Create a new Sequelize instance with the database configuration
 const sequelize = new Sequelize(dbName, dbUser, dbPassword, {
-    host: 'localhost',
+    host: dbHost,
+    port: dbPort,
     dialect: 'mysql',
     logging: false
 });

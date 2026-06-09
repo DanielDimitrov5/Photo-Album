@@ -1,12 +1,31 @@
 version: '3.8'
 services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: innovator
+      MYSQL_DATABASE: photo-site
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pinnovator"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   app:
     build: .
     ports:
       - "3000:3000"
     environment:
-      - DB_HOST=localhost
+      - DB_HOST=db
       - DB_USER=root
       - DB_PASSWORD=innovator
       - DB_NAME=photo-site
-  
+      - SESSION_SECRET=supersecretkey
+      - MAX_PHOTOS=9
+      - MAX_COMMENTS=10
+    depends_on:
+      db:
+        condition: service_healthy
